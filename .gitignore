@@ -123,3 +123,7 @@ cookies.txt
 *.pfx
 id_rsa*
 id_ed25519*
+
+# Local prebuilt runtime (not source)
+runtime/
+

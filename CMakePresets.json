@@ -1,0 +1,52 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 1
+  },
+  "configurePresets": [
+    {
+      "name": "windows-max-capability",
+      "displayName": "Windows max capability (Release)",
+      "description": "Full Windows runtime with SPIR-V validation/optimization and x86-64-v3 host codegen for AVX2+ CPUs.",
+      "generator": "Ninja",
+      "binaryDir": "$env{LOCALAPPDATA}/AnyPS5/build-max",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "ANYPS5_ENABLE_SPIRV_TOOLS": "ON",
+        "BUILD_TESTING": "OFF",
+        "CMAKE_C_FLAGS": "-march=x86-64-v3",
+        "CMAKE_CXX_FLAGS": "-march=x86-64-v3"
+      }
+    },
+    {
+      "name": "windows-relinker",
+      "displayName": "Windows relinker only (Release)",
+      "description": "Conversion tool only; does not build host system libraries.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-relinker",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "ANYPS5_RELINKER_ONLY": "ON",
+        "BUILD_TESTING": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-max-capability",
+      "configurePreset": "windows-max-capability",
+      "targets": ["relinker", "libs"]
+    },
+    {
+      "name": "windows-relinker",
+      "configurePreset": "windows-relinker",
+      "targets": ["relinker"]
+    }
+  ]
+}
